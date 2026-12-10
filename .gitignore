@@ -8,3 +8,4 @@ results/
 /_*.pkl
 *.mp4
 .streamlit.log
+.streamlit/secrets.toml

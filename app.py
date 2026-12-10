@@ -25,6 +25,12 @@ from detectorplace.plant import GRADES, RES, demo_plant
 from detectorplace.plot3d import clickable_chart
 
 st.set_page_config(page_title="DetectorPlace", page_icon="🔥", layout="wide", initial_sidebar_state="collapsed")
+try:  # Claude key from .streamlit/secrets.toml (local) or the host's secrets; none means the offline engine
+    import os
+    if "ANTHROPIC_API_KEY" in st.secrets and not os.environ.get("ANTHROPIC_API_KEY"):
+        os.environ["ANTHROPIC_API_KEY"] = st.secrets["ANTHROPIC_API_KEY"]
+except Exception:  # noqa: BLE001 - no secrets file is fine
+    pass
 CACHE = Path(__file__).parent / "results" / "ctx.pkl"
 SAMPLES = Path(__file__).parent / "samples"
 GREEN, AMBER, RED, BLUE, SLATE = "#16a34a", "#d97706", "#dc2626", "#2563eb", "#64748b"
